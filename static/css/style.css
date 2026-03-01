@@ -1,0 +1,265 @@
+/* 全局样式重置和基础设置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #FFFFFF; /* 主色调：白色 */
+    color: #333333;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 左侧缩略图区域 */
+.thumbnail-sidebar {
+    width: 180px;
+    background-color: #F8F9FA; /* 浅白辅助色，协调主色调 */
+    padding: 20px 10px;
+    border-right: 1px solid #E9ECEF;
+    overflow-y: auto;
+    display: flex; /* 改为flex布局，按钮和缩略图分开 */
+    flex-direction: column;
+}
+
+/* 上传按钮样式 */
+.upload-btn-container {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#uploadBtn {
+    width: 100%;
+    padding: 10px 15px;
+    background-color: #FF7F24; /* 主色调橙色 */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+#uploadBtn:hover {
+    background-color: #E87018; /* 深一点的橙色，hover效果 */
+}
+
+/* 隐藏原生文件选择框 */
+#fileInput {
+    display: none;
+}
+
+.thumbnail-list {
+    flex: 1; /* 占满剩余空间 */
+    overflow-y: auto;
+}
+
+/* 新增：初始空状态提示 */
+.empty-tip {
+    text-align: center;
+    color: #6C757D;
+    font-size: 14px;
+    padding: 20px 0;
+}
+
+.thumbnail-item {
+    width: 100%;
+    height: 100px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.thumbnail-item.active {
+    border: 2px solid #FF7F24; /* 主色调：橙色，选中状态边框 */
+    box-shadow: 0 0 8px rgba(255, 127, 36, 0.3);
+}
+
+.thumbnail-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnail-item:hover {
+    transform: scale(1.02);
+}
+
+/* 中间大图展示区域 */
+.main-view {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;       /* 预留一点边距，防止贴边 */
+    background-color: #FFFFFF;
+    
+    /* 关键：防止被内容撑开 */
+    height: 100%;        
+    min-height: 0;       /* 必须加这行：允许 flex 项目收缩到比内容更小 */
+    overflow: hidden;    /* 确保容器本身不产生滚动条 */
+}
+
+/* 新增：大图区域空状态提示 */
+.empty-main-tip {
+    color: #6C757D;
+    font-size: 16px;
+    text-align: center;
+    padding: 20px;
+}
+
+.main-image-container {
+    cursor: default;
+    overflow: hidden; /* 确保放大后的图片不会超出主视图区域 */
+    width: 100%;
+    height: 100%;        /* 强制高度为父级的 100% */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.main-image {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* 保证图片完整展示，不变形 */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    /* border: 5px solid red; */
+    transform-origin: center center;
+    will-change: transform;
+    user-select: none; /* 防止缩放时选中图片 */
+    -webkit-user-drag: none;
+}
+
+/* 右侧图片信息区域 */
+.info-panel {
+    width: 300px;
+    background-color: #F8F9FA;
+    padding: 30px 20px;
+    border-left: 1px solid #E9ECEF;
+}
+
+/* 新增：信息面板空状态提示 */
+.empty-info-tip {
+    color: #6C757D;
+    font-size: 14px;
+    text-align: center;
+    padding: 40px 0;
+}
+
+/* 重命名按钮的小样式 */
+.rename-btn {
+    background: #FF7F24;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.rename-btn:hover {
+    background: #E87018;
+}
+
+
+.info-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #FF7F24; /* 橙色标题 */
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #FFE8D6; /* 浅橙色辅助线 */
+}
+
+.info-item {
+    margin-bottom: 20px;
+}
+
+.info-label {
+    font-size: 14px;
+    color: #6C757D; /* 灰色辅助色，协调主色调 */
+    margin-bottom: 5px;
+}
+
+.info-value {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333333;
+}
+
+/* 响应式适配 */
+@media (max-width: 992px) {
+    body {
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .thumbnail-sidebar {
+        width: 100%;
+        height: 180px; /* 调整高度，容纳按钮 */
+        border-right: none;
+        border-bottom: 1px solid #E9ECEF;
+        padding: 10px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        flex-direction: row; /* 横排布局 */
+    }
+
+    .upload-btn-container {
+        margin-bottom: 0;
+        margin-right: 10px;
+        width: 120px; /* 固定按钮宽度 */
+    }
+
+    #uploadBtn {
+        height: 120px; /* 匹配缩略图高度 */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 10px;
+    }
+
+    .thumbnail-list {
+        display: flex;
+        overflow-x: auto;
+        flex: 1;
+    }
+
+    /* 响应式下的空提示样式调整 */
+    .empty-tip {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 120px;
+        padding: 0 20px;
+    }
+
+    .thumbnail-item {
+        width: 120px;
+        height: 120px;
+        margin-right: 10px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .info-panel {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid #E9ECEF;
+    }
+
+    .main-view {
+        padding: 20px;
+    }
+}

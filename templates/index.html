@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>现代图片浏览器</title>
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
+</head>
+<body>
+    <!-- 左侧缩略图区域 -->
+    <div class="thumbnail-sidebar">
+        <!-- 上传按钮区域 -->
+        <div class="upload-btn-container">
+            <button id="uploadBtn">从本地上传图片</button>
+            <input type="file" id="fileInput" accept="image/*" multiple>
+        </div>
+        
+        <!-- 缩略图列表容器（初始为空状态） -->
+        <div class="thumbnail-list" id="thumbnailList">
+            <div class="empty-tip">暂无图片，请上传本地图片</div>
+        </div>
+    </div>
+
+    <!-- 中间大图展示区域（初始为空状态） -->
+    <div class="main-view" id="mainView">
+        <div class="empty-main-tip">请上传并选择图片查看预览</div>
+    </div>
+
+    <!-- 右侧图片信息区域（初始为空状态） -->
+    <div class="info-panel" id="infoPanel">
+        <div class="empty-info-tip">暂无图片信息</div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
